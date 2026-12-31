@@ -663,16 +663,14 @@ r.sendline(b"A" * 0x48 + p64(pop_rdi) + p64(rdi_addr) + p64(pop_rsi) + p64(rsi_a
 					<p class="pr-desc">With the quick little descriptor from before, this code should be easy to comprehend, we go form the 0x48 in the stack of main and overflow. Placing the address of the gadget, then the value we want to store, on and on until we reach the last gadget. Of which we go to our win.</p><br>
 					<p class="pr-desc">Now, I'm not going to lie I have no idea as to like the innards of how win will take the values you've just stored, something something x86 cpu architecture. But all me and you need to know is that the rdi, rsi and rdx you just stored are now your param1, 2 and 3. And we can execute win which lets us access shell.</p><br>
 					<a><img src="https://ashgreytray.github.io./ctf-assets/rop5.webp" style="display:block;"></img></a>
-					
-					
+										
 					<div class="tag-list">
-						<p class="tag">PWNTOOLS</p>
-						<p class="tag">UNIX</p>
+						<p class="tag">PWN</p>
+						<p class="tag">ROP</p>
 						<p class="tag">BINARY NINJA</p>
 						<p class="tag">PIE</p>
 					</div>
 					<br>
-					<p><a href="https://ashgreytray.github.io./ctf-assets/pieleak" download>[CTF File]</a></p> <p><a href="https://ashgreytray.github.io./ctf-assets/pieleak.c" download>[Source Code]</a></p>
 				</li>
 			</ul>
 			</div>
