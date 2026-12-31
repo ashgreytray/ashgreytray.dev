@@ -644,8 +644,8 @@ p.interactive()
     print(win_addr)
 	exe.address = win_addr - exe.sym['win']						
 </code></pre><br>
-					<p class="pr-desc">We wait until the ":" has been typed and then we  strip the win address to decimal, using this we can calculate the PIE base by comparing the addres we receive to the address in the binary.</p><br>
-					<p class="pr-desc">Everything's fine and dandy and stuff that's almost second nature. Now we get to the rop gadgets, we have to calculate the addresses of the functions, off the PIE base, and then write in the parameters for our checks in the win function.</p><br>
+					<p class="pr-desc">We wait until the ":" has been typed and then we strip the win address to decimal, using this we can calculate the PIE base by comparing the address we receive to the address in the binary.</p><br>
+					<p class="pr-desc">Everything's fine and dandy and stuff, like that's almost second nature. Now we get to the rop gadgets, we have to calculate the addresses of the functions, off the PIE base, and then write in the parameters for our checks in the win function.</p><br>
 					<pre><code class="inline-code">
     pop_rdi = exe.address + 0x11e9
     pop_rsi = exe.address + 0x11eb
