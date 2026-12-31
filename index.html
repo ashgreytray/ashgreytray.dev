@@ -636,7 +636,7 @@ p.interactive()
 					<a><img src="https://ashgreytray.github.io./ctf-assets/rop3.webp" style="display:block;"></img></a><br>
 					<p class="pr-desc">It should almost go without saying that part of our solution should include overflowing main, which can be achieved with "a" being repeating 0x48 times which is 72.</p><br>
 					<h3 class="pr-desc" style="font-weight: bold;">Our Solution</h3><br>
-					<p class="pr-desc">Alright, I probably did a very big lack of explaining, but what we essentially wnat to do is jump from 0x4011e9 to eb to ed, and store the values that are required along the way. Let's try to code this out.</p><br>
+					<p class="pr-desc">Alright, I probably did a very big lack of explaining, but what we essentially want to do is jump from 0x4011e9 to eb to ed, and store the values that are required along the way. Let's try to code this out.</p><br>
 					<p class="pr-desc">Using the magic of <a href='https://github.com/io12/pwninit'>pwninit</a> we get everything we need to start writing code. First from observing when we run the program we get the address of win after a ":"</p><br>
 				    <a><img src="https://ashgreytray.github.io./ctf-assets/rop4.webp" style="display:block;"></img></a><br>
 										<pre><code class="inline-code">
@@ -661,7 +661,7 @@ p.interactive()
 r.sendline(b"A" * 0x48 + p64(pop_rdi) + p64(rdi_addr) + p64(pop_rsi) + p64(rsi_addr) + p64(pop_rdx) + p64(rdx_addr) + p64(win_addr))
     r.interactive()			
 </code></pre><br>
-					<p class="pr-desc">With the quick little descriptor from before, this code should be easy to comprehend, we go form the 0x48 in the stack of main and overflow. Placing the address of the gadget, then the value we want to store, on and on until we reach the last gadget. Of which we go to our win.</p><br>
+					<p class="pr-desc">With the quick little descriptor from before, this code should be easy to comprehend, we go from the 0x48 in the stack of main and overflow. Placing the address of the gadget, then the value we want to store, on and on until we reach the last gadget. Of which we go to our win.</p><br>
 					<p class="pr-desc">Now, I'm not going to lie I have no idea as to like the innards of how win will take the values you've just stored, something something x86 cpu architecture. But all me and you need to know is that the rdi, rsi and rdx you just stored are now your param1, 2 and 3. And we can execute win which lets us access shell.</p><br>
 					<a><img src="https://ashgreytray.github.io./ctf-assets/rop5.webp" style="display:block;"></img></a>
 										
